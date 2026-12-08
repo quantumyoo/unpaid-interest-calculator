@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지연이자 계산 예시 3가지: 날짜 세기부터 12% 구간까지 | 못받은돈 이자계산기</title>
+<meta name="description" content="개인 간 대여금, 사업 대금, 지급명령 후 연 12% 구간까지 실제 숫자로 지연이자를 계산하는 과정을 보여드립니다.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://money.quantumyoo.com/guide/interest-examples.html">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f5eff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="못받은돈 이자계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="지연이자 계산 예시 3가지: 날짜 세기부터 12% 구간까지 | 못받은돈 이자계산기">
+<meta property="og:description" content="개인 간 대여금, 사업 대금, 지급명령 후 연 12% 구간까지 실제 숫자로 지연이자를 계산하는 과정을 보여드립니다.">
+<meta property="og:url" content="https://money.quantumyoo.com/guide/interest-examples.html">
+<meta property="og:image" content="https://money.quantumyoo.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "지연이자 계산 예시 3가지: 날짜 세기부터 12% 구간까지",
+ "description": "개인 간 대여금, 사업 대금, 지급명령 후 연 12% 구간까지 실제 숫자로 지연이자를 계산하는 과정을 보여드립니다.",
+ "inLanguage": "ko",
+ "mainEntityOfPage": "https://money.quantumyoo.com/guide/interest-examples.html",
+ "image": "https://money.quantumyoo.com/og-image.png",
+ "datePublished": "2026-12-08",
+ "dateModified": "2026-12-08",
+ "author": {
+  "@type": "Organization",
+  "name": "못받은돈 이자계산기",
+  "url": "https://money.quantumyoo.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "못받은돈 이자계산기",
+  "url": "https://money.quantumyoo.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://money.quantumyoo.com/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "홈",
+   "item": "https://money.quantumyoo.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "계산 가이드",
+   "item": "https://money.quantumyoo.com/guide/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "지연이자 계산 예시 3가지: 날짜 세기부터 12% 구간까지",
+   "item": "https://money.quantumyoo.com/guide/interest-examples.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../index.html">못받은돈 이자계산기</a>
+  <nav><a href="../index.html">계산기</a><a href="../guide/index.html">계산 가이드</a><a href="../about.html">소개</a></nav>
+</div></header>
+<main class="wrap"><article>
+
+<h1>지연이자 계산 예시 3가지: 날짜 세기부터 12% 구간까지</h1>
+<p class="lead">지연이자 공식은 간단하지만, 연체 일수를 하루 잘못 세거나 이율 구간을 나누지 않으면 금액이 달라집니다. 자주 만나는 세 가지 상황을 실제 숫자로 계산해 볼게요.</p>
+
+<h2>먼저 기억할 공식과 규칙</h2>
+<div class="ex"><b>지연이자 = 남은 원금 × 연 이율 × 연체 일수 ÷ 365</b></div>
+<ul>
+<li><b>연체 일수는 받기로 한 날의 다음 날부터</b> 셉니다. 기간을 일 단위로 정할 때 첫날은 넣지 않는 것이 원칙이에요(민법 제157조). 날짜 계산기로 "받기로 한 날"과 "계산 기준일" 사이의 일수를 구하면 그 값이 곧 연체 일수입니다.</li>
+<li><b>이율이 바뀌는 날이 있으면 구간을 나눠</b> 각각 계산한 뒤 더합니다. 지급명령이나 소송을 냈다면 상대방이 서류를 받은 다음 날부터 이율이 연 12%로 바뀌는 것이 대표적이에요.</li>
+<li>법정이율로 계산하는 지연이자는 <b>단리</b>입니다. 쌓인 이자를 원금에 더해서 다시 이자를 붙이지 않아요.</li>
+<li>원 단위 미만은 구간마다 버리는 방식이 흔합니다. 이 사이트의 계산기도 같은 방식이에요.</li>
+</ul>
+
+<h2>예시 1. 지인에게 빌려준 돈 (연 5%)</h2>
+<p>2025년 6월 30일까지 갚기로 하고 300만 원을 빌려줬는데, 2026년 6월 30일까지 한 푼도 받지 못한 경우입니다. 이자 약정이 없고 개인 간 거래이므로 민법 제379조의 연 5%를 적용합니다.</p>
+<div class="ex">
+연체 기간: 2025년 7월 1일 ~ 2026년 6월 30일 = <b>365일</b><br>
+3,000,000 × 0.05 × 365 ÷ 365 = <b>150,000원</b><br>
+청구할 금액: 원금 3,000,000원 + 지연이자 150,000원 = 3,150,000원
+</div>
+<p>정확히 1년이 지났으니 원금의 5%가 그대로 나옵니다. 연체 기간이 1년보다 짧거나 길면 일수 비율만큼 늘거나 줄어요.</p>
+
+<h2>예시 2. 거래처에서 못 받은 공사대금 (연 6%)</h2>
+<p>인테리어 업체가 상가 공사를 마치고 2,000만 원을 2026년 1월 15일까지 받기로 했는데, 4월 30일 기준으로 아직 받지 못했습니다. 사업상 거래에서 생긴 돈이므로 상법 제54조의 연 6%를 적용합니다.</p>
+<div class="ex">
+연체 기간: 2026년 1월 16일 ~ 4월 30일<br>
+1월 16일~31일 16일 + 2월 28일 + 3월 31일 + 4월 30일 = <b>105일</b><br>
+20,000,000 × 0.06 × 105 ÷ 365 = 345,205.47… → <b>345,205원</b>
+</div>
+<p>같은 조건을 연 5%로 계산하면 287,671원이니, 이율 1%포인트 차이로 약 5만 7천 원이 달라집니다. 상사채권인지 애매하다면 다툼이 적은 연 5%로 먼저 청구하는 것도 방법이에요.</p>
+
+<h2>예시 3. 지급명령을 낸 뒤 연 12%로 바뀌는 경우</h2>
+<p>친구에게 1,000만 원을 빌려주고 2025년 12월 31일까지 받기로 했습니다. 받지 못해서 지급명령을 신청했고, 지급명령이 2026년 4월 10일 친구에게 송달됐어요. 2026년 10월 31일 기준으로 계산해 보겠습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>구간</th><th>기간</th><th>일수</th><th>이율</th><th>지연이자</th></tr></thead>
+<tbody>
+<tr><td>송달일까지</td><td>2026.1.1 ~ 4.10</td><td>100일</td><td>연 5%</td><td>136,986원</td></tr>
+<tr><td>송달 다음 날부터</td><td>2026.4.11 ~ 10.31</td><td>204일</td><td>연 12%</td><td>670,684원</td></tr>
+<tr><td><b>합계</b></td><td></td><td>304일</td><td></td><td><b>807,670원</b></td></tr>
+</tbody></table></div>
+<div class="ex">
+1구간: 10,000,000 × 0.05 × 100 ÷ 365 = 136,986.30… → 136,986원<br>
+2구간: 10,000,000 × 0.12 × 204 ÷ 365 = 670,684.93… → 670,684원
+</div>
+<p>304일 전체를 연 5%로 계산했다면 416,438원에 그쳤을 거예요. 송달 이후 구간이 길어질수록 12%의 차이가 커집니다. 다만 상대방이 다툴 만한 사정이 있었다고 법원이 판단하면 12%가 적용되지 않는 기간이 생길 수 있어요. 자세한 내용은 <a href="../guide/litigation-rate-12.html">소송촉진법 연 12%는 정확히 언제부터 붙을까</a>에서 정리했습니다.</p>
+
+<h2>자주 하는 실수</h2>
+<ul>
+<li><b>받기로 한 날을 연체 일수에 넣는 것</b>: 받기로 한 날 당일까지는 연체가 아닙니다. 하루치가 더 붙어요.</li>
+<li><b>일부 받은 돈을 원금에서 바로 빼는 것</b>: 따로 정한 것이 없다면 받은 돈은 비용, 이자, 원금 순서로 충당됩니다(민법 제479조). 계산 방법은 <a href="../guide/partial-payment.html">일부만 돌려받았을 때 이자 계산하는 법</a>을 참고하세요.</li>
+<li><b>소송 전 기간까지 12%를 붙이는 것</b>: 12%는 소장이나 지급명령이 송달된 다음 날부터입니다. 그 전은 5% 또는 6%(약정 이율이 있으면 그 이율)예요.</li>
+<li><b>윤년의 일수</b>: 이 글과 계산기는 1년을 365일로 나눕니다. 윤년이 낀 기간은 366일로 나누는 방식도 쓰이므로, 판결문이나 상대방 계산과 몇 원 단위 차이가 날 수 있어요.</li>
+</ul>
+<p class="card">직접 계산해 보고 싶다면 <a href="../index.html"><b>못받은 돈 이자 계산기</b></a>에서 원금과 날짜만 넣어보세요.</p><h2>함께 보면 좋은 글</h2><div class="related">
+<a href="../guide/statutory-rates.html">법정이율 5%·6%·12%, 언제 무엇이 적용될까</a>
+<a href="../guide/partial-payment.html">일부만 돌려받았을 때 이자 계산하는 법</a>
+<a href="../guide/how-to-claim.html">못받은 돈 받아내는 순서: 연락부터 지급명령까지</a>
+<a href="../guide/certified-mail.html">내용증명 쓰는 법: 꼭 들어갈 내용과 예시</a>
+<a href="../guide/payment-order.html">지급명령 신청 절차: 비용, 서류, 이의신청 후 진행</a>
+<a href="../guide/statute-of-limitations.html">채권 소멸시효 10년·5년·3년·1년 구분과 시효 멈추는 법</a>
+<a href="../guide/litigation-rate-12.html">소송촉진법 연 12%는 정확히 언제부터 붙을까</a>
+</div><div class="disclaimer">이 글은 일반적인 정보 제공을 위한 것이며 법률 자문이 아닙니다. 법령과 판례는 바뀔 수 있으니 구체적인 사안은 변호사·법무사와 상담하세요. 조문 원문은 <a href="https://www.law.go.kr/" rel="noopener">국가법령정보센터</a>에서 확인할 수 있습니다.</div>
+</article></main>
+<footer><div class="wrap">
+  <p><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의</a></p>
+  <p>© 2026 못받은돈 이자계산기. 계산 결과는 참고용입니다.</p>
+</div></footer>
+</body>
+</html>
