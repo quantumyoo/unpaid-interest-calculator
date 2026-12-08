@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://money.quantumyoo.com/sitemap.xml
+
+#DaumWebMasterTool:f2137580c4438ee61ed3c442064bc889ee64610df7daf26c19e430ef24001db3:1kNYC9tT1d+z9+cZN4i42A==
+
