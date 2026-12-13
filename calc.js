@@ -21,12 +21,31 @@
     return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
   };
 
-  // 금액 입력에 쉼표 표시
-  function moneyInput(el) {
+  const RATE_CAP = 20; // 이자제한법상 최고이자율(연 %)
+  const RATE_CAP_MSG = '이자제한법상 최고 연 20%를 넘는 부분은 무효입니다. 실제 청구 가능 금액과 다를 수 있습니다.';
+  const NEG_MSG = '음수(-)는 입력할 수 없어요. 받을 금액을 0보다 큰 숫자로 입력해 주세요.';
+  const showMsg = (el, msg) => { if (!el) return; el.textContent = msg || ''; el.hidden = !msg; };
+
+  // 금액 입력에 쉼표 표시. 음수(-)는 부호를 조용히 지우지 않고 그대로 남겨 오류로 표시한다.
+  function moneyInput(el, errEl) {
     el.addEventListener('input', () => {
+      const neg = el.value.includes('-');
+      showMsg(errEl, neg ? NEG_MSG : '');
+      el.setAttribute('aria-invalid', neg ? 'true' : 'false');
       const v = toNum(el.value);
-      el.value = v ? Math.floor(v).toLocaleString('ko-KR') : '';
+      el.value = (neg ? '-' : '') + (v ? Math.floor(v).toLocaleString('ko-KR') : '');
     });
+  }
+
+  // 직접 입력 이율이 연 20%를 넘으면 경고(계산은 막지 않음)
+  function checkCustomRate() {
+    const raw = $('customRate').value;
+    let msg = '';
+    if ($('rateType').value === 'custom') {
+      if (raw.includes('-')) msg = '이율은 음수로 입력할 수 없어요.';
+      else if (toNum(raw) > RATE_CAP) msg = RATE_CAP_MSG;
+    }
+    showMsg($('rateWarn'), msg);
   }
 
   function addPayRow(date = '', amount = '') {
@@ -35,10 +54,11 @@
     row.innerHTML =
       '<input type="date" class="p-date" aria-label="받은 날">' +
       '<input type="text" inputmode="numeric" class="p-amt" placeholder="받은 금액" aria-label="받은 금액">' +
-      '<button type="button" class="del" aria-label="삭제">삭제</button>';
+      '<button type="button" class="del" aria-label="삭제">삭제</button>' +
+      '<p class="field-err p-err" role="alert" hidden></p>';
     row.querySelector('.p-date').value = date;
     row.querySelector('.p-amt').value = amount;
-    moneyInput(row.querySelector('.p-amt'));
+    moneyInput(row.querySelector('.p-amt'), row.querySelector('.p-err'));
     row.querySelector('.del').onclick = () => row.remove();
     $('payList').appendChild(row);
   }
@@ -58,6 +78,9 @@
     const sued = $('sued').checked;
     const served = sued ? parseDate($('servedDate').value) : null;
 
+    if ($('rateType').value === 'custom' && $('customRate').value.includes('-')) return fail('이율은 음수로 입력할 수 없어요.');
+    if ($('principal').value.includes('-')) return fail('받을 돈(원금)은 음수로 입력할 수 없어요.');
+    if ([...document.querySelectorAll('#payList .p-amt')].some((el) => el.value.includes('-'))) return fail('일부 받은 금액은 음수로 입력할 수 없어요.');
     if (!principal0) return fail('받을 돈(원금)을 입력해 주세요.');
     if (!due || !end) return fail('날짜를 모두 입력해 주세요.');
     if (end <= due) return fail('계산 기준일은 받기로 한 날보다 뒤여야 해요.');
@@ -98,9 +121,11 @@
       }
     }
     render({ principal0, principal, unpaid, totalInterest, totalPaid, rows, due, end });
+    showMsg($('rWarn'), $('rateType').value === 'custom' && rateFromSelect() > RATE_CAP ? RATE_CAP_MSG : '');
   }
 
   function fail(msg) {
+    showMsg($('rWarn'), '');
     $('err').textContent = msg;
     $('result').classList.remove('show');
   }
@@ -128,8 +153,9 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     $('endDate').value = today();
-    moneyInput($('principal'));
-    $('rateType').onchange = () => { $('customWrap').style.display = $('rateType').value === 'custom' ? 'block' : 'none'; };
+    moneyInput($('principal'), $('principalErr'));
+    $('rateType').onchange = () => { $('customWrap').style.display = $('rateType').value === 'custom' ? 'block' : 'none'; checkCustomRate(); };
+    $('customRate').addEventListener('input', checkCustomRate);
     $('sued').onchange = () => { $('servedWrap').style.display = $('sued').checked ? 'block' : 'none'; };
     $('addPay').onclick = () => addPayRow();
     $('calcBtn').onclick = calculate;

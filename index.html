@@ -70,6 +70,7 @@
     <div class="row">
       <label for="principal">받을 돈 (원금)</label>
       <input id="principal" type="text" inputmode="numeric" placeholder="예: 10,000,000">
+      <p class="field-err" id="principalErr" role="alert" hidden></p>
     </div>
     <div class="grid">
       <div class="row">
@@ -93,6 +94,7 @@
     <div class="row" id="customWrap" style="display:none">
       <label for="customRate">연 이율 (%)</label>
       <input id="customRate" type="text" inputmode="decimal" placeholder="예: 10">
+      <p class="warn" id="rateWarn" role="alert" hidden></p>
     </div>
     <div class="row">
       <label class="check"><input id="sued" type="checkbox"> 소송을 제기해서 상대방이 소장을 받았어요</label>
@@ -117,6 +119,7 @@
       <div class="stat"><div class="k">남은 원금</div><div class="v" id="rPrincipal">-</div></div>
       <div class="stat"><div class="k">남은 이자</div><div class="v" id="rInterest">-</div></div>
     </div>
+    <p class="warn" id="rWarn" role="alert" hidden></p>
     <p class="note">연체 기간 <b id="rDays"></b> · 발생한 이자 합계 <b id="rAllInterest"></b> · 그동안 받은 돈 <b id="rPaid"></b></p>
     <div class="table-wrap">
       <table>
