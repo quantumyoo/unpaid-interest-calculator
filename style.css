@@ -56,3 +56,4 @@ footer a{color:var(--muted);margin-right:14px}
 [hidden]{display:none!important}
 input[aria-invalid="true"]{border-color:#c01b1b}
 .meta{font-size:.85rem;color:var(--muted);margin:-4px 0 12px}
+@media(max-width:480px){.pay-row{grid-template-columns:minmax(0,1fr) auto;padding-bottom:8px;border-bottom:1px dashed var(--line)}.pay-row .p-date{grid-column:1/-1}}
