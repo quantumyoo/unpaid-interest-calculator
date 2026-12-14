@@ -50,3 +50,10 @@ article p,article li{font-size:1rem}
 footer{border-top:1px solid var(--line);margin-top:40px;background:var(--card)}
 footer .wrap{font-size:.85rem;color:var(--muted)}
 footer a{color:var(--muted);margin-right:14px}
+.field-err{color:#c01b1b;font-size:.85rem;font-weight:600;margin:6px 0 0}
+.pay-row .field-err{grid-column:1/-1;margin:0}
+.warn{background:#fff8eb;border:1px solid #f5dcae;color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.9rem;font-weight:600;margin:8px 0}
+[hidden]{display:none!important}
+input[aria-invalid="true"]{border-color:#c01b1b}
+.meta{font-size:.85rem;color:var(--muted);margin:-4px 0 12px}
+@media(max-width:480px){.pay-row{grid-template-columns:minmax(0,1fr) auto;padding-bottom:8px;border-bottom:1px dashed var(--line)}.pay-row .p-date{grid-column:1/-1}}
